@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Application</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- APEX PREMIUM "SILVER SLATE" THEME --- */
+
+        /* 1. THEME & ANIMATION VARIABLES */
+        :root {
+            --slate-darkest: #101010;
+            --slate-dark: #1a1a1a;
+            --silver-primary: #C0C0C0;
+            --silver-light: #F5F5F5;
+            --silver-dark: #A9A9A9;
+            --silver-glow: rgba(200, 200, 220, 0.4);
+            --text-primary: #fafafa;
+            --text-secondary: #b0b0b0;
+            --anim-medium: 0.4s;
+            --anim-slow: 0.6s;
+            --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 2. GLOBAL STYLES & ANIMATED BACKGROUND */
+        *, *::before, *::after { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--slate-darkest);
+            background-image: linear-gradient(125deg, 
+                var(--slate-darkest) 0%, #2a2d3a 25%, #151822 50%, #3e4049 75%, var(--slate-darkest) 100%);
+            background-size: 400% 400%;
+            animation: aurora-pan 30s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1rem;
+        }
+        
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dmYRFZ60YiBhJRCgh1FYhiLAmdvX0CzTOpNE77ME0Zty/nWWzchDtiqrmQYF5HZUTlnMwMJ5KmLKagEvgmBERCFNHNVuIYfnARU1bpE1JFXYTLgbGSo6smHAR_APP8LAKUFIEAGCNESJELGTbiRTgFCfGSIKSddeIYgAPCEkGZENYRFLScUFgwI4S8IuJig1EN4FQghEVwASFAbFFEPN+vVbdVgBQZte7sT3IJEDKoDsvRL1sJAoE4sjwjV1quKjICHupEGvFHAMWwExIjgrAqhiRcUfOKiFURAhgzLokRKOKgMjlFCpF2osDwmIg8ag5T4kAWK2TRpYBCnaQi7LOT6loC2JmMIaBvoq2HDlDVOxIoBRjrUHtbJJwiYCI6iGuhRGhAGAMIjHF7Eh3owJbOPrklMTBEbBgUoAieAlA1MhEAGGN4EBQQg0AhGGu3AtyGIE5ARggGIcAAXIVwKBNUSXgVgAEEIIyJEgAw8WSHhFyK8AXbMONoAIEIBo3AmSADeSqJANwBBeh18AIDwEBI8PA2sAASCEexv8BBgP8PQAFBAIYOBmsgABgQhkBIEQ5CLgADgLscR3An3IAqSIDsFDcAVYsK82EDYLwBuLyJxMAgUIahQIbbemQAIAAQRwDU2fBOp+ADjJQJwHAeAD4AIADsB8kADsA8kAXoDRBCwOc3gA+KDRzvcAwgAfEWgADgCLtGV+G0AeuC7AIP4BIi3Afch1cPg7ECiNeB8YBGAA4A3dGdsGoDZAEv3YEVaAXMAgOkK5gAAe9wLcwgAdcgc4MAJHNcAAgFFuGkApH14ADgaAJB2zXQ0gADBpJAQBYAAYRLtgADgBABePAKEeAyEmR_rAXoGuc5CiUaABwGbBQC+wX54soAFu3M55L62xT5EwSoZlO5gL0n4+e5eK9mZ+wEw0AUzTzJ6f55sAk4s4mIeSAn2cgwcDOf3p85gLMAgN4QAk3P9gAcrerAIAXIXrEwBHu8d9XdxgBwAAA9axTEAQC0SjGYQB4/r3lcxcL8AAAAAElFTSuQmCC');
+            opacity: 0.04; pointer-events: none; z-index: 0;
+        }
+        ::selection { background-color: var(--silver-glow); color: var(--text-primary); }
+        ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--slate-darkest); }
+        ::-webkit-scrollbar-thumb { background-color: var(--silver-dark); border-radius: 10px; border: 2px solid var(--slate-darkest); }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--silver-primary); }
+
+        @keyframes aurora-pan { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes slide-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .container {
+            width: 100%; max-width: 800px; padding: 3rem 3.5rem; background: rgba(26, 26, 26, 0.7);
+            border-radius: 18px; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(200, 200, 220, 0.2);
+            animation: slide-in var(--anim-slow) var(--easing-standard) forwards; position: relative; z-index: 1;
+        }
+
+        h1 {
+            font-weight: 700; letter-spacing: 1px; background-image: linear-gradient(180deg, #ffffff, #b0b0b0);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1); animation: slide-in var(--anim-slow) 0.1s var(--easing-standard) forwards;
+            opacity: 0; margin-bottom: 0; text-align: center;
+        }
+        
+        hr {
+            border: none; height: 1px; background-image: linear-gradient(to right, transparent, rgba(200,200,220,0.3), transparent);
+            margin: 2rem 0;
+        }
+        
+        form { 
+            animation: slide-in var(--anim-slow) 0.2s var(--easing-standard) forwards; opacity: 0;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem;
+        }
+        form > div { display: flex; flex-direction: column; text-align: left; gap: 0.5rem; }
+        form > div:nth-child(1), form > div:nth-child(2), form > div:nth-child(3) { grid-column: 1 / -1; }
+
+        br { display: none; }
+        
+        label { font-weight: 500; font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        input[type="text"], input[type="number"], select {
+            background: rgba(0,0,0,0.2); border: 1px solid var(--slate-dark);
+            color: var(--text-primary); border-radius: 8px; padding: 0.75rem 1rem;
+            font-size: 1rem; transition: all var(--anim-medium) ease;
+        }
+        input:focus, select:focus {
+            outline: none; border-color: var(--silver-primary);
+            box-shadow: 0 0 15px var(--silver-glow);
+        }
+        
+        select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+        select option { background-color: var(--slate-dark); color: var(--text-primary); }
+
+        button[type="submit"] {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+            background: transparent; border: 2px solid var(--silver-dark);
+            box-shadow: 0 0 15px rgba(200, 200, 220, 0.2); color: var(--silver-primary);
+            font-weight: 600; font-size: 1.1rem; padding: 0.85rem 1rem; border-radius: 10px;
+            transition: all var(--anim-medium) var(--easing-standard); cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-image: linear-gradient(60deg, var(--silver-dark), var(--silver-primary), var(--silver-light));
+            background-size: 200% auto; background-position: right center; color: var(--slate-darkest);
+            border-color: var(--silver-primary); transform: translateY(-4px); box-shadow: 0 8px 30px var(--silver-glow);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Edit Application</h1>
+    <hr>
+    
+    <form action="/applications/update" method="post" th:object="${application}">
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+            <label for="studentName">Full Name:</label>
+            <input type="text" id="studentName" th:field="*{studentName}" required>
+        </div>
+        
+        <div>
+            <label for="college">College:</label>
+            <select id="college" th:field="*{college.id}"> <option th:each="col : ${colleges}"
+                        th:value="${col.id}"
+                        th:text="${col.name}"></option>
+            </select>
+        </div>
+        
+        <div>
+            <label for="course">Select Course:</label>
+            <select id="course" th:field="*{course}" required>
+                <option value="">-- Select a Course --</option>
+                <option value="Computer Science & Engineering (CSE)">Computer Science & Engineering (CSE)</option>
+                <option value="Data Science (DS)">Data Science (DS)</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Artificial Intelligence & Machine Learning (AI/ML)">Artificial Intelligence & Machine Learning (AI/ML)</option>
+                <option value="Electronics & Communication Engineering (ECE)">Electronics & Communication Engineering (ECE)</option>
+                <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
+                <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
+            </select>
+        </div>
+        
+        <div>
+            <label for="marks12th">12th Percentage/Marks:</label>
+            <input type="number" step="0.01" id="marks12th" th:field="*{marks12th}" required>
+        </div>
+        
+        <div>
+            <label for="jeePercentile">JEE Percentile:</label>
+            <input type="number" step="0.01" id="jeePercentile" th:field="*{jeePercentile}" required>
+        </div>
+        
+        <div>
+            <label for="percentage10th">10th Percentage:</label>
+            <input type="number" step="0.01" id="percentage10th" th:field="*{percentage10th}" required>
+        </div>
+        
+        <div>
+            <label for="passoutYear10th">10th Passout Year:</label>
+            <input type="number" id="passoutYear10th" th:field="*{passoutYear10th}" required>
+        </div>
+        
+        <div>
+            <label for="passoutYear12th">12th Passout Year:</label>
+            <input type="number" id="passoutYear12th" th:field="*{passoutYear12th}" required>
+        </div>
+        
+        <button type="submit">Update Application</button>
+    </form>
+</div>
+
+</body>
+</html>
